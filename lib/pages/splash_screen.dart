@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:safe_marga/pages/onboarding_screen.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -38,9 +39,18 @@ class _SplashScreenState extends State<SplashScreen> {
 
               SizedBox(height: 30),
 
-              SizedBox(
-                width: double.infinity,
-                child: ButtonWidget(),
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: 15),
+                child: ButtonWidget(
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => OnboardingScreen(),
+                      ),
+                    );
+                  },
+                ),
               ),
             ],
           ),
@@ -50,31 +60,38 @@ class _SplashScreenState extends State<SplashScreen> {
   }
 }
 
+// Reusable Button Widget
 class ButtonWidget extends StatelessWidget {
-  const new({
+  final VoidCallback onPressed;
+
+  const ButtonWidget({
     super.key,
+    required this.onPressed,
   });
 
   @override
   Widget build(BuildContext context) {
-    return ElevatedButton(
-      style: ElevatedButton.styleFrom(
-        backgroundColor: Color(0xFF163D2B),
-        foregroundColor: Colors.white,
-        elevation: 5,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(28),
+    return SizedBox(
+      width: double.infinity,
+      child: ElevatedButton(
+        style: ElevatedButton.styleFrom(
+          backgroundColor: Color(0xFF163D2B),
+          foregroundColor: Colors.white,
+          elevation: 5,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(28),
+          ),
+          padding: EdgeInsets.symmetric(
+            horizontal: 40,
+            vertical: 15,
+          ),
         ),
-        padding: EdgeInsets.symmetric(
-          horizontal: 40,
-          vertical: 15,
-        ),
-      ),
-      onPressed: () {},
-      child: Text(
-        "Get Started",
-        style: TextStyle(
-          fontWeight: FontWeight.bold,
+        onPressed: onPressed,
+        child: Text(
+          "Get Started",
+          style: TextStyle(
+            fontWeight: FontWeight.bold,
+          ),
         ),
       ),
     );

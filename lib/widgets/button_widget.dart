@@ -3,10 +3,12 @@ import 'package:material_ui/material_ui.dart';
 class ButtonWidget extends StatelessWidget {
 
   final VoidCallback onPressed;
+  final String buttonText;
 
   const ButtonWidget({
     super.key,
     required this.onPressed,
+    required this.buttonText,
   });
 
   @override
@@ -26,7 +28,7 @@ class ButtonWidget extends StatelessWidget {
       ),
       onPressed: onPressed,
       child: Text(
-        "Get Started",
+          buttonText,
         style: TextStyle(
           fontWeight: FontWeight.bold,
         ),

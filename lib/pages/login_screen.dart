@@ -1,4 +1,6 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:safe_marga/pages/forgot_password_screen.dart';
+import 'package:safe_marga/pages/register_screen.dart';
 import 'package:safe_marga/widgets/button_widget.dart';
 import 'package:safe_marga/widgets/remember_me_widget.dart';
 import 'package:safe_marga/widgets/text_field_widget.dart';
@@ -171,7 +173,14 @@ class _LoginScreenState extends State<LoginScreen> {
                       ),
 
                       TextButton(
-                        onPressed: () {},
+                        onPressed: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder:(context) => ForgotPasswordScreen(),
+                            )
+                          );
+                        },
                         child: Text("Forgot Password?"),
                       ),
                     ],
@@ -202,7 +211,14 @@ class _LoginScreenState extends State<LoginScreen> {
                       Text("Don't have an account?"),
 
                       TextButton(
-                        onPressed: () {},
+                        onPressed: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder:(context) => RegisterScreen(),
+                            )
+                          );
+                        },
                         child: Text("Register Here"),
                       ),
                     ],

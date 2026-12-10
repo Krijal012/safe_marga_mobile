@@ -9,6 +9,7 @@ class TextFieldWidget extends StatelessWidget {
     required this.obscureText,
     required this.validator,
     required this.suffixIcon,
+    this.controller,
   });
 
   final String hintText;
@@ -17,10 +18,12 @@ class TextFieldWidget extends StatelessWidget {
   final bool obscureText;
   final String? Function(String?)? validator;
   final Widget? suffixIcon;
+  final TextEditingController? controller;
 
   @override
   Widget build(BuildContext context) {
     return TextFormField(
+      controller: controller,
       keyboardType: keyboardType,
       obscureText: obscureText,
 

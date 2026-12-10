@@ -25,6 +25,13 @@ class _RegisterScreenState extends State<RegisterScreen> {
     super.dispose();
   }
 
+  void _navigateToLogin() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (context) => const LoginScreen()),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -265,13 +272,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           child: ButtonWidget(
                             buttonText: "Register",
                             onPressed: () {
-                              // checking validation
-                              if(formkey.currentState!.validate()){
-                                // runs the program when validation are valid
-                                print("Register Successful");
-                              } else {
-                                // runs the program when validation fails
-                                print("Please check your inputs");
+                              if (formkey.currentState!.validate()) {
+                                _navigateToLogin();
                               }
                             },
                           ),
@@ -285,13 +287,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
                             Text("Already have an account?"),
 
                             TextButton(
-                              onPressed: (){
-                                Navigator.push(
-                                  context, 
-                                  MaterialPageRoute(builder: (context) => LoginScreen())
-                                );
-                              },
-                              child: Text ("Login Here"),
+                              onPressed: _navigateToLogin,
+                              child: Text("Login here"),
                               ),
                           ],
                         )

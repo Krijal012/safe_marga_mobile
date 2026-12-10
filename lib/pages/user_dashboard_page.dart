@@ -12,9 +12,7 @@ class _UserDashboardPageState extends State<UserDashboardPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
-        child: Container(
-          child: Text("User Dashboard"),
-        ),
+        child: Text("User Dashboard"),
       ),
     );
   }

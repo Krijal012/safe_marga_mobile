@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:safe_marga/pages/login_screen.dart';
 import 'package:safe_marga/widgets/button_widget.dart';
 
 class OnboardingScreen extends StatefulWidget {
@@ -159,12 +158,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         curve: Curves.easeInOut,
                       );
                     } else {
-                      Navigator.pushReplacement(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => LoginScreen(),
-                        ),
-                      );
+                      Navigator.pushReplacementNamed(context, '/login');
                     }
                   },
                 ),

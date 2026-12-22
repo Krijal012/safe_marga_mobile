@@ -1,7 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:safe_marga/pages/forgot_password_screen.dart';
-import 'package:safe_marga/pages/register_screen.dart';
-import 'package:safe_marga/pages/user_dashboard_page.dart';
 import 'package:safe_marga/widgets/button_widget.dart';
 import 'package:safe_marga/widgets/remember_me_widget.dart';
 import 'package:safe_marga/widgets/text_field_widget.dart';
@@ -175,12 +172,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
                       TextButton(
                         onPressed: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder:(context) => ForgotPasswordScreen(),
-                            )
-                          );
+                          Navigator.pushNamed(context, '/forgot-password');
                         },
                         child: Text("Forgot Password?"),
                       ),
@@ -201,12 +193,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           print("Please check your inputs");
                         }
 
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) => UserDashboardPage(),
-                          ),
-                        );
+                        Navigator.pushReplacementNamed(context, '/dashboard');
                       },
                     ),
                   ),
@@ -220,12 +207,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
                       TextButton(
                         onPressed: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder:(context) => RegisterScreen(),
-                            )
-                          );
+                          Navigator.pushNamed(context, '/register');
                         },
                         child: Text("Register Here"),
                       ),

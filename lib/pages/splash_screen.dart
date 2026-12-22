@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:safe_marga/pages/onboarding_screen.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -43,12 +42,7 @@ class _SplashScreenState extends State<SplashScreen> {
                 padding: EdgeInsets.symmetric(horizontal: 15),
                 child: ButtonWidget(
                   onPressed: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => OnboardingScreen(),
-                      ),
-                    );
+                    Navigator.pushReplacementNamed(context, '/onboarding');
                   },
                 ),
               ),

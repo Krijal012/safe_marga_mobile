@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:safe_marga/pages/login_screen.dart';
 import 'package:safe_marga/widgets/text_field_widget.dart';
 import 'package:safe_marga/widgets/button_widget.dart';
 

@@ -22,16 +22,19 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       "title": "Welcome to SafeMarga",
       "description":
           "Monitor landslide-prone areas and stay informed about potential risks",
+          'image': 'assets/images/onboarding_welcome.jpg',
     },
     {
       "title": "Smart Sensor Monitoring",
       "description":
           "Monitor environmental conditions through connected sensors",
+          'image': 'assets/images/onboarding_monitoring.jpg',
     },
     {
       "title": "Stay Safe with Alerts",
       "description":
           "Receive alerts when potential landslide risks are detected",
+          'image': 'assets/images/onboarding_alerts.jpg',
     },
   ];
 
@@ -71,17 +74,18 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
 
-                        // Logo
-                        Image.asset(
-                          'assets/icons/logo.png',
-                          width: 220,
-                          height: 200,
-                          fit: BoxFit.contain,
-                        ),
-
                         SizedBox(height: 30),
 
                         // Title
+                          Image.asset(
+                          pages[index]["image"]!,
+                          width: 280,
+                          height: 250,
+                          fit: .contain,
+                          ),
+
+                          SizedBox(height: 30,),
+
                         Text(
                           pages[index]["title"]!,
                           textAlign: TextAlign.center,
@@ -112,11 +116,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
               // Progress Bar
               LinearProgressIndicator(
-                value: currentPage / 2,
+                value: (currentPage + 1) / pages.length,
                 minHeight: 5,
                 backgroundColor: Color(0xFFD9DEDC),
                 valueColor: AlwaysStoppedAnimation<Color>(
-                  Color(0xFF168BFF),
+                  Color(0xFF163D2B),
                 ),
               ),
 

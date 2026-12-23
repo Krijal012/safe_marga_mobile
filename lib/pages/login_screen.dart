@@ -188,12 +188,16 @@ class _LoginScreenState extends State<LoginScreen> {
                         if (formKey.currentState!.validate()) {
                           // runs the program when validation are valid
                           print("Login Successful");
+
+                          Navigator.pushReplacementNamed(
+                            context,
+                            '/dashboard',
+                            );
                         } else {
                           // runs the program when validation fails
                           print("Please check your inputs");
                         }
 
-                        Navigator.pushReplacementNamed(context, '/dashboard');
                       },
                     ),
                   ),

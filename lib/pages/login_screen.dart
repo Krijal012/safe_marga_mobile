@@ -79,11 +79,13 @@ class _LoginScreenState extends State<LoginScreen> {
                     prefixIcon: Icons.email_outlined,
                     obscureText: false,
                     validator: (value) {
-                      if (value == null || value.isEmpty) {
+                      if (value == null || value.trim().isEmpty) {
                         return "Please enter your email";
                       }
 
-                      if (!value.contains("@") || !value.contains(".")) {
+                      final email = value.trim();
+
+                      if (!RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(email)) {
                         return "Please enter a valid email";
                       }
 
@@ -108,31 +110,10 @@ class _LoginScreenState extends State<LoginScreen> {
                     obscureText: !isPasswordVisible,
 
                     validator: (value) {
-                          if (value == null || value.isEmpty) {
-                            return "Please enter your password";
-                          }
-
-                          if (!RegExp(r'[A-Z]').hasMatch(value)) {
-                            return "Please include at least one uppercase character";
-                          }
-
-                          if (!RegExp(r'[a-z]').hasMatch(value)) {
-                            return "Please include at least one lowercase character";
-                          }
-
-                          if (!RegExp(r'[0-9]').hasMatch(value)) {
-                            return "Please include at least one number";
-                          }
-
-                          if (!RegExp(r'[^a-zA-Z0-9]').hasMatch(value)) {
-                            return "Please include at least one symbol";
-                          }
-
-                          if (value.length <= 8) {
-                            return "Password must be more than 8 characters";
-                          }
-
-                          return null;
+                      if(value == null || value.isEmpty){
+                        return "Please enter your password";
+                      }
+                      return null;
                     },
                     
                     suffixIcon: IconButton(

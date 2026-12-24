@@ -30,41 +30,44 @@ class _LoginScreenState extends State<LoginScreen> {
               child: Column(
                 crossAxisAlignment: .center,
                 children: [
-                  SizedBox(height: 75),
+                  
+                  SizedBox(height: 35),
 
                   // Logo
                   Center(
                     child: Image.asset(
                       'assets/icons/logo.png',
-                      width: 120,
-                      height: 100,
+                      width: 130,
+                      height: 110,
                       fit: .contain,
                     ),
                   ),
 
-                  SizedBox(height: 15),
+                  SizedBox(height: 20),
 
                   // Title
                   Text(
                     "Welcome Back",
                     textAlign: .center,
                     style: TextStyle(
-                      fontSize: 38,
+                      fontSize: 32,
                       fontWeight: .bold,
                       color: Color(0xff163D2B),
                     ),
                   ),
 
-                  SizedBox(height: 12),
+                  SizedBox(height: 10),
 
                   // Subtitle
                   Text(
                     "Sign in to monitor landslide risks and stay informed.",
                     textAlign: .center,
-                    style: TextStyle(fontSize: 15, color: Color(0xff163D2B)),
+                    style: TextStyle(
+                      fontSize: 14,
+                      color: Color(0xff163D2B)),
                   ),
 
-                  SizedBox(height: 40),
+                  SizedBox(height: 35),
 
                   Align(
                     alignment: .centerLeft,

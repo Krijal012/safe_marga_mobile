@@ -71,10 +71,17 @@ class _LoginScreenState extends State<LoginScreen> {
 
                   Align(
                     alignment: .centerLeft,
-                    child: Text("Email Address"),
+                    child: Text(
+                      "Email Address",
+                      style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: .w600,
+                        color: Color(0xFF163D2B),
+                      ),
+                      ),
                   ),
 
-                  SizedBox(height: 15),
+                  SizedBox(height: 10),
 
                   TextFieldWidget(
                     hintText: "Enter your email address",
@@ -97,14 +104,21 @@ class _LoginScreenState extends State<LoginScreen> {
                     suffixIcon: null,
                   ),
 
-                  SizedBox(height: 15),
+                  SizedBox(height: 20),
 
                   Align(
                     alignment: .centerLeft,
-                    child: Text("Password"),
+                    child: Text(
+                      "Password",
+                        style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: .w600,
+                        color: Color(0xFF163D2B),
+                      ),
+                      ),
                   ),
 
-                  SizedBox(height: 15),
+                  SizedBox(height: 10),
 
                   TextFieldWidget(
                     hintText: "Enter your password",
@@ -165,6 +179,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
                   SizedBox(
                     width: double.infinity,
+                    height: 55,
                     child: ButtonWidget(
                       buttonText: "Login",
                       onPressed: () {

@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:safe_marga/pages/login_screen.dart';
 import 'package:safe_marga/widgets/text_field_widget.dart';
 import 'package:safe_marga/widgets/button_widget.dart';
 
@@ -26,161 +25,171 @@ class _RegisterScreenState extends State<RegisterScreen> {
   }
 
   void _navigateToLogin() {
-    Navigator.push(
-      context,
-      MaterialPageRoute(builder: (context) => const LoginScreen()),
-    );
+    Navigator.pop(context);
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
-        child: SingleChildScrollView(
-          child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: 25),
-            child: Form(
-              key: formkey,
-              child: Column(
-                crossAxisAlignment: .center,
-                children: [
-                  SizedBox(height: 75),
-
-                  // Logo
-                  Center(
-                    child: Image.asset(
-                      "assets/icons/logo.png",
-                      width: 120,
-                      height: 100,
-                      fit: .contain,
-                    ),
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            return SingleChildScrollView(
+              child: Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(
+                    maxWidth: 480,
                   ),
-
-                  // Title
-                  Text(
-                    "Create your Account",
-                    style: TextStyle(
-                      fontSize: 38,
-                      fontWeight: .bold,
-                      color: Color(0xff163D2B),  
-                    ),
-                    ),
-
-                  // Subtitle
-                  Text(
-                    "Join SafeMarga to monitor landslide risks and stay informed.",
-                    textAlign: .center,
-                    style: TextStyle(
-                      fontSize: 12,
-                      color: Color(0xff163D2B),  
-                    ),
-                    ),
-
-                    SizedBox(height: 40),
-
-                    Align(
-                      alignment: .centerLeft,
-                      child: Text("Full Name"),
-                    ),
-
-                    SizedBox(height: 15),
-
-                    TextFieldWidget(
-                      hintText: "Enter your full name",
-                      keyboardType: TextInputType.name,
-                      prefixIcon: Icons.person_outline,
-                      obscureText: false,
-
-                      validator: (value) {
-                        if(value == null || value.trim().isEmpty){
-                          return "Please enter your full name";
-                        }
-
-                        if(value.length < 3){
-                          return "Name must contain at least 3 characters";
-                        }
-
-                        return null;
-                      },
-
-                      suffixIcon: null
+                  child: SizedBox(
+                    width: double.infinity,
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: constraints.maxWidth < 360 ? 16 : 25,
+                        vertical: 20,
                       ),
+                      child: Form(
+                        key: formkey,
+                        child: Column(
+                          crossAxisAlignment: .center,
+                          children: [
+                            SizedBox(height: 75),
 
-                      SizedBox(height: 15),
+                            // Logo
+                            Center(
+                              child: Image.asset(
+                                "assets/icons/logo.png",
+                                width: 120,
+                                height: 100,
+                                fit: .contain,
+                              ),
+                            ),
 
-                      Align(
-                        alignment: .centerLeft,
-                        child: Text("Email Address"),
-                      ),
+                            // Title
+                            Text(
+                              "Create your Account",
+                              style: TextStyle(
+                                fontSize: 38,
+                                fontWeight: .bold,
+                                color: Color(0xff163D2B),
+                              ),
+                            ),
 
-                      SizedBox(height: 15),
+                            // Subtitle
+                            Text(
+                              "Join SafeMarga to monitor landslide risks and stay informed.",
+                              textAlign: .center,
+                              style: TextStyle(
+                                fontSize: 12,
+                                color: Color(0xff163D2B),
+                              ),
+                            ),
 
-                      TextFieldWidget(
-                        hintText: "Enter your email address",
-                        keyboardType: TextInputType.emailAddress,
-                        prefixIcon: Icons.email_outlined,
-                        obscureText: false,
-                        validator: (value) {
-                          if (value == null || value.isEmpty) {
-                            return "Please enter your email";
-                          }
+                            SizedBox(height: 40),
 
-                          if (!RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(value)) {
-                            return "Please enter a valid email";
-                          }
+                            Align(
+                              alignment: .centerLeft,
+                              child: Text("Full Name"),
+                            ),
 
-                          return null;
-                        },
-                        suffixIcon: null,
-                      ),
+                            SizedBox(height: 15),
 
-                      SizedBox(height: 15),
+                            TextFieldWidget(
+                              hintText: "Enter your full name",
+                              keyboardType: TextInputType.name,
+                              prefixIcon: Icons.person_outline,
+                              obscureText: false,
 
-                      Align(
-                        alignment: .centerLeft,
-                        child: Text("Phone Number"),
-                      ),
+                              validator: (value) {
+                                if (value == null || value.trim().isEmpty) {
+                                  return "Please enter your full name";
+                                }
 
-                      SizedBox(height: 15),
+                                if (value.length < 3) {
+                                  return "Name must contain at least 3 characters";
+                                }
 
-                      TextFieldWidget(
-                        hintText: "Enter your phone number",
-                        keyboardType: TextInputType.phone,
-                        prefixIcon: Icons.call_outlined,
-                        obscureText: false,
+                                return null;
+                              },
 
-                        validator: (value) {
-                          if(value == null || value.isEmpty){
-                            return "Please enter your phone number";
-                          }
+                              suffixIcon: null,
+                            ),
 
-                          if(!RegExp(r'^[0-9]{10}$').hasMatch(value)){
-                            return "Phone number must contain exactly 10 digits";
-                          }
+                            SizedBox(height: 15),
 
-                          return null;
-                        },
+                            Align(
+                              alignment: .centerLeft,
+                              child: Text("Email Address"),
+                            ),
 
-                        suffixIcon: null
-                        ),
+                            SizedBox(height: 15),
 
-                        SizedBox(height: 15),
+                            TextFieldWidget(
+                              hintText: "Enter your email address",
+                              keyboardType: TextInputType.emailAddress,
+                              prefixIcon: Icons.email_outlined,
+                              obscureText: false,
+                              validator: (value) {
+                                if (value == null || value.isEmpty) {
+                                  return "Please enter your email";
+                                }
 
-                        Align(
-                          alignment: .centerLeft,
-                          child: Text("Password"),
-                        ),
+                                if (!RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$')
+                                    .hasMatch(value)) {
+                                  return "Please enter a valid email";
+                                }
 
-                        SizedBox(height: 15),
+                                return null;
+                              },
+                              suffixIcon: null,
+                            ),
 
-                        TextFieldWidget(  
-                          hintText: "Enter your password",
-                          keyboardType: TextInputType.text,
-                          prefixIcon: Icons.lock_outline,
-                          obscureText: !isPasswordVisible,
-                          controller: passwordController,
+                            SizedBox(height: 15),
 
-                          validator: (value) {
+                            Align(
+                              alignment: .centerLeft,
+                              child: Text("Phone Number"),
+                            ),
+
+                            SizedBox(height: 15),
+
+                            TextFieldWidget(
+                              hintText: "Enter your phone number",
+                              keyboardType: TextInputType.phone,
+                              prefixIcon: Icons.call_outlined,
+                              obscureText: false,
+
+                              validator: (value) {
+                                if (value == null || value.isEmpty) {
+                                  return "Please enter your phone number";
+                                }
+
+                                if (!RegExp(r'^[0-9]{10}$').hasMatch(value)) {
+                                  return "Phone number must contain exactly 10 digits";
+                                }
+
+                                return null;
+                              },
+
+                              suffixIcon: null,
+                            ),
+
+                            SizedBox(height: 15),
+
+                            Align(
+                              alignment: .centerLeft,
+                              child: Text("Password"),
+                            ),
+
+                            SizedBox(height: 15),
+
+                            TextFieldWidget(
+                              hintText: "Enter your password",
+                              keyboardType: TextInputType.text,
+                              prefixIcon: Icons.lock_outline,
+                              obscureText: !isPasswordVisible,
+                              controller: passwordController,
+
+                              validator: (value) {
                                 if (value == null || value.isEmpty) {
                                   return "Please enter your password";
                                 }
@@ -206,39 +215,39 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                 }
 
                                 return null;
-                          },
-                          
-                          suffixIcon: IconButton(
-                            onPressed: (){
-                              setState(() {
-                                isPasswordVisible = !isPasswordVisible;
-                              });
-                            },
+                              },
 
-                            icon: Icon(
-                              isPasswordVisible
-                                ? Icons.visibility
-                                : Icons.visibility_off
+                              suffixIcon: IconButton(
+                                onPressed: () {
+                                  setState(() {
+                                    isPasswordVisible = !isPasswordVisible;
+                                  });
+                                },
+
+                                icon: Icon(
+                                  isPasswordVisible
+                                      ? Icons.visibility
+                                      : Icons.visibility_off,
+                                ),
+                              ),
                             ),
+
+                            SizedBox(height: 15),
+
+                            Align(
+                              alignment: .centerLeft,
+                              child: Text("Confirm Password"),
                             ),
-                        ),
 
-                        SizedBox(height: 15),
+                            SizedBox(height: 15),
 
-                        Align(
-                          alignment: .centerLeft,
-                          child: Text("Confirm Password"),
-                        ),
+                            TextFieldWidget(
+                              hintText: "Confirm your password",
+                              keyboardType: TextInputType.text,
+                              prefixIcon: Icons.lock_outline,
+                              obscureText: !isPasswordVisible,
 
-                        SizedBox(height: 15),
-
-                        TextFieldWidget(  
-                          hintText: "Confirm your password",
-                          keyboardType: TextInputType.text,
-                          prefixIcon: Icons.lock_outline,
-                          obscureText: !isPasswordVisible,
-
-                          validator: (value) {
+                              validator: (value) {
                                 if (value == null || value.isEmpty) {
                                   return "Please confirm your password";
                                 }
@@ -248,54 +257,59 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                 }
 
                                 return null;
-                          },
-                          
-                          suffixIcon: IconButton(
-                            onPressed: (){
-                              setState(() {
-                                isPasswordVisible = !isPasswordVisible;
-                              });
-                            },
+                              },
 
-                            icon: Icon(
-                              isPasswordVisible
-                                ? Icons.visibility
-                                : Icons.visibility_off
-                            ),
-                            ),
-                        ),
+                              suffixIcon: IconButton(
+                                onPressed: () {
+                                  setState(() {
+                                    isPasswordVisible = !isPasswordVisible;
+                                  });
+                                },
 
-                        SizedBox(height: 15),
-
-                        SizedBox(
-                          width: double.infinity,
-                          child: ButtonWidget(
-                            buttonText: "Register",
-                            onPressed: () {
-                              if (formkey.currentState!.validate()) {
-                                _navigateToLogin();
-                              }
-                            },
-                          ),
-                        ),
-
-                        SizedBox(height: 15),
-
-                        Row(
-                          mainAxisAlignment: .center,
-                          children: [
-                            Text("Already have an account?"),
-
-                            TextButton(
-                              onPressed: _navigateToLogin,
-                              child: Text("Login here"),
+                                icon: Icon(
+                                  isPasswordVisible
+                                      ? Icons.visibility
+                                      : Icons.visibility_off,
+                                ),
                               ),
+                            ),
+
+                            SizedBox(height: 15),
+
+                            SizedBox(
+                              width: double.infinity,
+                              child: ButtonWidget(
+                                buttonText: "Register",
+                                onPressed: () {
+                                  if (formkey.currentState!.validate()) {
+                                    _navigateToLogin();
+                                  }
+                                },
+                              ),
+                            ),
+
+                            SizedBox(height: 15),
+
+                            Row(
+                              mainAxisAlignment: .center,
+                              children: [
+                                Text("Already have an account?"),
+
+                                TextButton(
+                                  onPressed: _navigateToLogin,
+                                  child: Text("Login here"),
+                                ),
+                              ],
+                            ),
                           ],
-                        )
-                ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
               ),
-            ),
-          ),
+            );
+          },
         ),
       ),
     );

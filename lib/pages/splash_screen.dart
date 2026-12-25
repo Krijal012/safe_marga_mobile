@@ -1,97 +1,68 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:safe_marga/pages/onboarding_screen.dart';
+import 'package:safe_marga/widgets/button_widget.dart';
 
-class SplashScreen extends StatefulWidget {
+class SplashScreen extends StatelessWidget {
   const SplashScreen({super.key});
 
   @override
-  State<SplashScreen> createState() => _SplashScreenState();
-}
-
-class _SplashScreenState extends State<SplashScreen> {
-  @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Center(
-        child: SizedBox(
-          width: double.infinity,
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.start,
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              SizedBox(height: 150),
+      backgroundColor: const Color(0xFFF5F8F5),
+      body: SafeArea(
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final isSmallScreen = constraints.maxHeight < 650;
 
-              Image.asset(
-                'assets/icons/logo.png',
-                width: 280,
-                height: 257,
-              ),
-
-              SizedBox(height: 30),
-
-              Text(
-                "Monitoring Today. Protecting Tomorrow.",
-                style: TextStyle(
-                  fontSize: 20,
-                  fontWeight: FontWeight.bold,
+            return SingleChildScrollView(
+              child: ConstrainedBox(
+                constraints: BoxConstraints(
+                  minHeight: constraints.maxHeight,
                 ),
-              ),
-
-              SizedBox(height: 30),
-
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: 15),
-                child: ButtonWidget(
-                  onPressed: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => OnboardingScreen(),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 20),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Image.asset(
+                        'assets/icons/logo.png',
+                        width: constraints.maxWidth * 0.70,
+                        height: isSmallScreen ? 190 : 230,
+                        fit: BoxFit.contain,
                       ),
-                    );
-                  },
+
+                      SizedBox(height: isSmallScreen ? 18 : 25),
+
+                      Text(
+                        'Monitoring Today. Protecting Tomorrow.',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontSize: isSmallScreen ? 17 : 20,
+                          fontWeight: FontWeight.w600,
+                          color: const Color(0xFF163D2B),
+                        ),
+                      ),
+
+                      SizedBox(height: isSmallScreen ? 20 : 28),
+
+                      SizedBox(
+                        width: double.infinity,
+                        height: 56,
+                        child: ButtonWidget(
+                          buttonText: 'Get Started',
+                          onPressed: () {
+                            Navigator.pushReplacementNamed(
+                              context,
+                              '/onboarding',
+                            );
+                          },
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-// Reusable Button Widget
-class ButtonWidget extends StatelessWidget {
-  final VoidCallback onPressed;
-
-  const ButtonWidget({
-    super.key,
-    required this.onPressed,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      width: double.infinity,
-      child: ElevatedButton(
-        style: ElevatedButton.styleFrom(
-          backgroundColor: Color(0xFF163D2B),
-          foregroundColor: Colors.white,
-          elevation: 5,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(28),
-          ),
-          padding: EdgeInsets.symmetric(
-            horizontal: 40,
-            vertical: 15,
-          ),
-        ),
-        onPressed: onPressed,
-        child: Text(
-          "Get Started",
-          style: TextStyle(
-            fontWeight: FontWeight.bold,
-          ),
+            );
+          },
         ),
       ),
     );

@@ -12,7 +12,15 @@ class _UserDashboardPageState extends State<UserDashboardPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
-        child: Text("User Dashboard"),
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(20),
+          child: Column(
+            crossAxisAlignment: .start,
+            children: [
+              
+            ],
+          ),
+        ),
       ),
     );
   }

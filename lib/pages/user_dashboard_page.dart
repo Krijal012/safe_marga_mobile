@@ -67,6 +67,47 @@ class _UserDashboardPageState extends State<UserDashboardPage> {
     );
   }
 
+  // Nearby Map (image-based)
+  Widget _buildNearbyMap() {
+    return Container(
+      width: double.infinity,
+      height: 205,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(10),
+      ),
+      child: Image.asset(
+        'assets/images/nearby_map.png',
+        fit: BoxFit.cover,
+      ),
+    );
+  }
+
+  // Risk legend
+  Widget _buildLegend(
+    String title,
+    Color backgroundColor,
+    Color textColor,
+  ) {
+    return Container(
+      padding: const EdgeInsets.symmetric(
+        horizontal: 12,
+        vertical: 6,
+      ),
+      decoration: BoxDecoration(
+        color: backgroundColor,
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Text(
+        title,
+        style: TextStyle(
+          fontSize: 11,
+          color: textColor,
+          fontWeight: FontWeight.w500,
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -402,6 +443,100 @@ class _UserDashboardPageState extends State<UserDashboardPage> {
                     ),
                   ),
                 ],
+              ),
+
+              const SizedBox(height: 25),
+
+              // Nearby Risk Zones Heading
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  const Text(
+                    'Nearby Risk Zones',
+                    style: TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                      color: Color(0xFF172033),
+                    ),
+                  ),
+
+                  Row(
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 14,
+                          vertical: 7,
+                        ),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFF087A5B),
+                          borderRadius: BorderRadius.circular(20),
+                        ),
+                        child: const Text(
+                          'All Locations',
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 12,
+                          ),
+                        ),
+                      ),
+
+                      const SizedBox(width: 12),
+
+                      const Text(
+                        'Map',
+                        style: TextStyle(
+                          fontSize: 12,
+                          color: Colors.grey,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+
+              const SizedBox(height: 12),
+
+              // Map Area
+              _buildNearbyMap(),
+
+              const SizedBox(height: 12),
+
+              // Risk Level Legend
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(15),
+                  border: Border.all(
+                    color: const Color(0xFFE5E9EC),
+                  ),
+                ),
+                child: Row(
+                  children: [
+                    _buildLegend(
+                      'Low',
+                      const Color(0xFFD1F5E8),
+                      const Color(0xFF087A5B),
+                    ),
+
+                    const SizedBox(width: 10),
+
+                    _buildLegend(
+                      'Moderate',
+                      const Color(0xFFFFF1C7),
+                      const Color(0xFF96500F),
+                    ),
+
+                    const SizedBox(width: 10),
+
+                    _buildLegend(
+                      'High',
+                      const Color(0xFFFFE0E7),
+                      const Color(0xFFB4234D),
+                    ),
+                  ],
+                ),
               ),
             ],
           ),

@@ -2,7 +2,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:safe_marga/pages/alerts_screen.dart';
 import 'package:safe_marga/pages/map_screen.dart';
 import 'package:safe_marga/pages/profile_screen.dart';
-import 'package:safe_marga/widgets/dashboard_widgets/alert_card.dart';
 import 'package:safe_marga/widgets/dashboard_widgets/dashboard_header.dart';
 import 'package:safe_marga/widgets/dashboard_widgets/environmental_conditions.dart';
 import 'package:safe_marga/widgets/dashboard_widgets/location_card.dart';
@@ -55,11 +54,6 @@ class _UserDashboardPageState extends State<UserDashboardPage> {
             const NearbyRiskZones(),
 
             const SizedBox(height: 25),
-
-            // Recent Alerts Heading
-            const AlertCard(),
-
-            const SizedBox(height: 10),
 
             // Recent Alert Card
             const RecentAlerts(),

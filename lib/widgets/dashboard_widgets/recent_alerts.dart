@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:safe_marga/theme/app_theme.dart';
 
 import 'alert_card.dart';
 
@@ -7,27 +8,24 @@ class RecentAlerts extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            const Text(
+            Text(
               'Recent Alerts',
-              style: TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.bold,
-                color: Color(0xFF172033),
-              ),
+              style: textTheme.titleMedium,
             ),
             TextButton(
               onPressed: () {},
-              child: const Text(
+              child: Text(
                 'See All',
-                style: TextStyle(
-                  fontSize: 12,
-                  color: Color(0xFF087A5B),
+                style: textTheme.bodySmall?.copyWith(
+                  color: AppTheme.secondaryColor,
                 ),
               ),
             ),

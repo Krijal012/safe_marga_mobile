@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:safe_marga/theme/app_theme.dart';
 
 import 'environmental_card.dart';
 
@@ -7,16 +8,14 @@ class EnvironmentalConditions extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(
+        Text(
           'Environmental Conditions',
-          style: TextStyle(
-            fontSize: 20,
-            fontWeight: FontWeight.bold,
-            color: Color(0xFF163D2B),
-          ),
+          style: textTheme.titleLarge?.copyWith(color: AppTheme.primaryColor),
         ),
 
         const SizedBox(height: 15),

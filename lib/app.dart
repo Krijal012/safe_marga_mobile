@@ -5,6 +5,7 @@ import 'package:safe_marga/pages/onboarding_screen.dart';
 import 'package:safe_marga/pages/register_screen.dart';
 import 'package:safe_marga/pages/splash_screen.dart';
 import 'package:safe_marga/pages/user_dashboard_page.dart';
+import 'package:safe_marga/theme/app_theme.dart';
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
@@ -14,6 +15,8 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
 
+      theme: AppTheme.lightTheme,
+
       initialRoute: '/',
 
       routes: {
@@ -22,7 +25,7 @@ class MyApp extends StatelessWidget {
         '/login': (context) => LoginScreen(),
         '/register': (context) => RegisterScreen(),
         '/forgot-password': (context) => ForgotPasswordScreen(),
-        '/dashboard': (context) => UserDashboardPage()
+        '/dashboard': (context) => UserDashboardPage(),
       },
     );
   }

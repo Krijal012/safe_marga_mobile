@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:safe_marga/theme/app_theme.dart';
 
 class EnvironmentalCard extends StatelessWidget {
   final IconData icon;
@@ -14,13 +15,15 @@ class EnvironmentalCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
+
     return Container(
       height: 165,
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: Theme.of(context).colorScheme.surface,
         borderRadius: BorderRadius.circular(20),
         border: Border.all(
-          color: const Color(0xFFE5E9EC),
+          color: Theme.of(context).dividerColor,
         ),
       ),
       child: Stack(
@@ -30,7 +33,7 @@ class EnvironmentalCard extends StatelessWidget {
             top: 20,
             child: Icon(
               icon,
-              color: const Color(0xFF087A5B),
+              color: AppTheme.secondaryColor,
               size: 25,
             ),
           ),
@@ -41,10 +44,7 @@ class EnvironmentalCard extends StatelessWidget {
             child: Text(
               title,
               overflow: TextOverflow.ellipsis,
-              style: const TextStyle(
-                fontSize: 14,
-                color: Colors.grey,
-              ),
+              style: textTheme.bodyMedium,
             ),
           ),
           Positioned(
@@ -52,10 +52,9 @@ class EnvironmentalCard extends StatelessWidget {
             top: 110,
             child: Text(
               value,
-              style: const TextStyle(
+              style: textTheme.titleLarge?.copyWith(
                 fontSize: 23,
                 fontWeight: FontWeight.bold,
-                color: Color(0xFF172033),
               ),
             ),
           ),

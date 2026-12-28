@@ -1,10 +1,13 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:safe_marga/theme/app_theme.dart';
 
 class DashboardHeader extends StatelessWidget {
   const DashboardHeader({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -17,24 +20,17 @@ class DashboardHeader extends StatelessWidget {
               fit: BoxFit.contain,
             ),
             const SizedBox(width: 12),
-            const Expanded(
+            Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
                     'SafeMarga',
-                    style: TextStyle(
-                      fontSize: 20,
-                      fontWeight: FontWeight.bold,
-                      color: Color(0xFF163D2B),
-                    ),
+                    style: textTheme.titleLarge,
                   ),
                   Text(
                     'Landslide Monitoring',
-                    style: TextStyle(
-                      fontSize: 12,
-                      color: Colors.grey,
-                    ),
+                    style: textTheme.bodySmall,
                   ),
                 ],
               ),
@@ -44,7 +40,7 @@ class DashboardHeader extends StatelessWidget {
               icon: const Icon(
                 Icons.notifications_none,
                 size: 27,
-                color: Color(0xFF163D2B),
+                color: AppTheme.primaryColor,
               ),
             ),
           ],
@@ -52,21 +48,14 @@ class DashboardHeader extends StatelessWidget {
 
         const SizedBox(height: 30),
 
-        const Text(
+        Text(
           'Good Morning!',
-          style: TextStyle(
-            fontSize: 28,
-            fontWeight: FontWeight.bold,
-            color: Color(0xFF172033),
-          ),
+          style: textTheme.headlineSmall?.copyWith(fontSize: 28),
         ),
         const SizedBox(height: 5),
-        const Text(
+        Text(
           'Here is your monitoring overview',
-          style: TextStyle(
-            fontSize: 14,
-            color: Colors.grey,
-          ),
+          style: textTheme.bodyMedium,
         ),
       ],
     );

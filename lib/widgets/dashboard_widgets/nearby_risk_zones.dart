@@ -1,9 +1,11 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:safe_marga/theme/app_theme.dart';
 
 class NearbyRiskZones extends StatelessWidget {
   const NearbyRiskZones({super.key});
 
   Widget _buildLegend(
+    BuildContext context,
     String title,
     Color backgroundColor,
     Color textColor,
@@ -19,7 +21,7 @@ class NearbyRiskZones extends StatelessWidget {
       ),
       child: Text(
         title,
-        style: TextStyle(
+        style: Theme.of(context).textTheme.bodySmall?.copyWith(
           fontSize: 11,
           color: textColor,
           fontWeight: FontWeight.w500,
@@ -30,16 +32,14 @@ class NearbyRiskZones extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(
+        Text(
           'Nearby Risk Zones',
-          style: TextStyle(
-            fontSize: 20,
-            fontWeight: FontWeight.bold,
-            color: Color(0xFF163D2B),
-          ),
+          style: textTheme.titleLarge?.copyWith(color: AppTheme.primaryColor),
         ),
 
         const SizedBox(height: 15),
@@ -62,21 +62,24 @@ class NearbyRiskZones extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             _buildLegend(
+              context,
               'Low',
-              const Color(0xFFE1F3E8),
-              const Color(0xFF16834A),
+              AppTheme.lowRiskBackgroundColor,
+              AppTheme.lowRiskColor,
             ),
             const SizedBox(width: 8),
             _buildLegend(
+              context,
               'Moderate',
-              const Color(0xFFFFF1D6),
-              const Color(0xFFB7791F),
+              AppTheme.moderateRiskBackgroundColor,
+              AppTheme.moderateRiskColor,
             ),
             const SizedBox(width: 8),
             _buildLegend(
+              context,
               'High',
-              const Color(0xFFFDE2E2),
-              const Color(0xFFB91C1C),
+              AppTheme.highRiskBackgroundColor,
+              AppTheme.highRiskColor,
             ),
           ],
         ),

@@ -1,18 +1,21 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:safe_marga/theme/app_theme.dart';
 
 class AlertCard extends StatelessWidget {
   const AlertCard({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
+
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: Theme.of(context).colorScheme.surface,
         borderRadius: BorderRadius.circular(18),
         border: Border.all(
-          color: const Color(0xFFE5E9EC),
+          color: Theme.of(context).dividerColor,
         ),
       ),
       child: Row(
@@ -20,37 +23,33 @@ class AlertCard extends StatelessWidget {
           Container(
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: const Color(0xFFFFFBEA),
+              color: AppTheme.moderateRiskBackgroundColor,
               borderRadius: BorderRadius.circular(12),
             ),
             child: const Icon(
               Icons.warning_amber_rounded,
-              color: Color(0xFFD18A16),
+              color: AppTheme.moderateRiskColor,
               size: 22,
             ),
           ),
 
           const SizedBox(width: 12),
 
-          const Expanded(
+          Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   'Elevated Rainfall Detected',
-                  style: TextStyle(
-                    fontSize: 13,
+                  style: textTheme.bodyMedium?.copyWith(
                     fontWeight: FontWeight.bold,
-                    color: Color(0xFF172033),
+                    color: AppTheme.headingColor,
                   ),
                 ),
                 SizedBox(height: 5),
                 Text(
                   'Station 02 demonstration alert',
-                  style: TextStyle(
-                    fontSize: 11,
-                    color: Colors.grey,
-                  ),
+                  style: textTheme.bodySmall,
                 ),
               ],
             ),
@@ -64,15 +63,15 @@ class AlertCard extends StatelessWidget {
               vertical: 7,
             ),
             decoration: BoxDecoration(
-              color: const Color(0xFFFFF1C7),
+              color: AppTheme.moderateRiskBackgroundColor,
               borderRadius: BorderRadius.circular(20),
             ),
-            child: const Text(
+            child: Text(
               'Moderate',
-              style: TextStyle(
+              style: textTheme.bodySmall?.copyWith(
                 fontSize: 11,
                 fontWeight: FontWeight.w500,
-                color: Color(0xFF96500F),
+                color: AppTheme.moderateRiskColor,
               ),
             ),
           ),

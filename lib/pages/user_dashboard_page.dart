@@ -538,6 +538,118 @@ class _UserDashboardPageState extends State<UserDashboardPage> {
                   ],
                 ),
               ),
+
+              const SizedBox(height: 25),
+
+              // Recent Alerts Heading
+              Row(
+                mainAxisAlignment: .spaceBetween,
+                children: [
+                  const Text(
+                    'Recent Alerts',
+                    style: TextStyle(
+                      fontSize: 18,
+                      fontWeight: .bold,
+                      color: Color(0xFF172033),
+                    ),
+                  ),
+
+                  TextButton(
+                    onPressed: (){},
+                    child: Text(
+                      'See All',
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: Color(0xFF087A5B),
+                      ),
+                      ),
+                      ),
+                ],
+              ),
+
+              const SizedBox(height: 10),
+
+              // Recent Alert Card
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(14),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(18),
+                  border: Border.all(
+                    color: const Color(0xFFE5E9EC),
+                  ),
+                ),
+
+                child: Row(
+                  children: [
+                    // Warning Icon
+                    Container(
+                      padding: const EdgeInsets.all(12),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFFFFBEA),
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: const Icon(
+                        Icons.warning_amber_rounded,
+                        color: Color(0xFFD18A16),
+                        size: 22,
+                      ),
+                    ),
+
+                    const SizedBox(width: 12),
+
+                    // Alert Information
+                    const Expanded(
+                      child: Column(
+                        crossAxisAlignment: .start,
+                        children: [
+                          Text(
+                            'Elevated Rainfall Detected',
+                            style: TextStyle(
+                              fontSize: 13,
+                              fontWeight: .bold,
+                              color: Color(0xFF172033),
+                            ),
+                          ),
+
+                          SizedBox(height: 5),
+
+                          Text(
+                            'Station 02 demonstration alert',
+                            style: TextStyle(
+                              fontSize: 11,
+                              color: Colors.grey,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+
+                    const SizedBox(width: 5),
+
+                    // Moderate Badge
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 11,
+                        vertical: 7,
+                      ),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFFFF1C7),
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                      child: const Text(
+                        'Moderate',
+                        style: TextStyle(
+                          fontSize: 11,
+                          fontWeight: .w500,
+                          color: Color(0xFF96500F),
+                        ),
+                      ),
+                    )
+                  ],
+                ),
+              ),
             ],
           ),
         ),

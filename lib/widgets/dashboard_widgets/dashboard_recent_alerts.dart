@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:safe_marga/theme/app_theme.dart';
 
-import 'alert_card.dart';
+import 'dashboard_alert_card.dart';
 
 class RecentAlerts extends StatelessWidget {
   const RecentAlerts({super.key});

@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:safe_marga/pages/alerts_screen.dart';
-import 'package:safe_marga/pages/map_screen.dart';
-import 'package:safe_marga/pages/profile_screen.dart';
+import 'package:safe_marga/pages/alerts_page.dart';
+import 'package:safe_marga/pages/map_page.dart';
+import 'package:safe_marga/pages/profile_page.dart';
 import 'package:safe_marga/pages/user_dashboard_page.dart';
 
 class MainNavigationScreen extends StatefulWidget {
@@ -12,7 +12,6 @@ class MainNavigationScreen extends StatefulWidget {
 }
 
 class _MainNavigationScreenState extends State<MainNavigationScreen> {
-
   // selected index
   int _selectedIndex = 0;
 

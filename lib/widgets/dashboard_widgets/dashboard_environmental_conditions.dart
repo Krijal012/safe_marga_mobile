@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:safe_marga/theme/app_theme.dart';
 
-import 'environmental_card.dart';
+import 'dashboard_environmental_card.dart';
 
 class EnvironmentalConditions extends StatelessWidget {
   const EnvironmentalConditions({super.key});

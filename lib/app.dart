@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:safe_marga/pages/forgot_password_screen.dart';
-import 'package:safe_marga/pages/login_screen.dart';
-import 'package:safe_marga/pages/onboarding_screen.dart';
-import 'package:safe_marga/pages/register_screen.dart';
-import 'package:safe_marga/pages/splash_screen.dart';
+import 'package:safe_marga/pages/forgot_password_page.dart';
+import 'package:safe_marga/pages/login_page.dart';
+import 'package:safe_marga/pages/onboarding_page.dart';
+import 'package:safe_marga/pages/register_page.dart';
+import 'package:safe_marga/pages/splash_page.dart';
 import 'package:safe_marga/pages/user_dashboard_page.dart';
 import 'package:safe_marga/theme/app_theme.dart';
 

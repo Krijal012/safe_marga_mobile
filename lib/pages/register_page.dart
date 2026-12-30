@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:safe_marga/widgets/text_field_widget.dart';
 import 'package:safe_marga/widgets/button_widget.dart';
+import 'package:safe_marga/widgets/text_field_widget.dart';
 
 class RegisterScreen extends StatefulWidget {
   const RegisterScreen({super.key});
@@ -12,10 +12,11 @@ class RegisterScreen extends StatefulWidget {
 class _RegisterScreenState extends State<RegisterScreen> {
   final passwordController = TextEditingController();
 
-  // Variable
+  // Variables
   bool isPasswordVisible = false;
+  String? selectedGender;
 
-  // Globalkey
+  // Global Key
   final formkey = GlobalKey<FormState>();
 
   @override
@@ -52,7 +53,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         child: Column(
                           crossAxisAlignment: .center,
                           children: [
-                            SizedBox(height: 75),
+                            const SizedBox(height: 75),
 
                             // Logo
                             Center(
@@ -65,17 +66,20 @@ class _RegisterScreenState extends State<RegisterScreen> {
                             ),
 
                             // Title
-                            Text(
-                              "Create your Account",
-                              style: TextStyle(
-                                fontSize: 38,
-                                fontWeight: .bold,
-                                color: Color(0xff163D2B),
+                            Center(
+                              child: const Text(
+                                "Create your Account",
+                                textAlign: .center,
+                                style: TextStyle(
+                                  fontSize: 32,
+                                  fontWeight: .bold,
+                                  color: Color(0xff163D2B),
+                                ),
                               ),
                             ),
 
                             // Subtitle
-                            Text(
+                            const Text(
                               "Join SafeMarga to monitor landslide risks and stay informed.",
                               textAlign: .center,
                               style: TextStyle(
@@ -84,44 +88,44 @@ class _RegisterScreenState extends State<RegisterScreen> {
                               ),
                             ),
 
-                            SizedBox(height: 40),
+                            const SizedBox(height: 40),
 
-                            Align(
+                            // Full Name
+                            const Align(
                               alignment: .centerLeft,
                               child: Text("Full Name"),
                             ),
 
-                            SizedBox(height: 15),
+                            const SizedBox(height: 15),
 
                             TextFieldWidget(
                               hintText: "Enter your full name",
                               keyboardType: TextInputType.name,
                               prefixIcon: Icons.person_outline,
                               obscureText: false,
-
                               validator: (value) {
                                 if (value == null || value.trim().isEmpty) {
                                   return "Please enter your full name";
                                 }
 
-                                if (value.length < 3) {
+                                if (value.trim().length < 3) {
                                   return "Name must contain at least 3 characters";
                                 }
 
                                 return null;
                               },
-
                               suffixIcon: null,
                             ),
 
-                            SizedBox(height: 15),
+                            const SizedBox(height: 15),
 
-                            Align(
+                            // Email
+                            const Align(
                               alignment: .centerLeft,
                               child: Text("Email Address"),
                             ),
 
-                            SizedBox(height: 15),
+                            const SizedBox(height: 15),
 
                             TextFieldWidget(
                               hintText: "Enter your email address",
@@ -143,21 +147,21 @@ class _RegisterScreenState extends State<RegisterScreen> {
                               suffixIcon: null,
                             ),
 
-                            SizedBox(height: 15),
+                            const SizedBox(height: 15),
 
-                            Align(
+                            // Phone Number
+                            const Align(
                               alignment: .centerLeft,
                               child: Text("Phone Number"),
                             ),
 
-                            SizedBox(height: 15),
+                            const SizedBox(height: 15),
 
                             TextFieldWidget(
                               hintText: "Enter your phone number",
                               keyboardType: TextInputType.phone,
                               prefixIcon: Icons.call_outlined,
                               obscureText: false,
-
                               validator: (value) {
                                 if (value == null || value.isEmpty) {
                                   return "Please enter your phone number";
@@ -169,18 +173,118 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
                                 return null;
                               },
-
                               suffixIcon: null,
                             ),
 
-                            SizedBox(height: 15),
+                            const SizedBox(height: 15),
 
-                            Align(
+                            // Gender
+                            const Align(
+                              alignment: .centerLeft,
+                              child: Text("Gender"),
+                            ),
+
+                            const SizedBox(height: 15),
+
+                            DropdownButtonFormField<String>(
+                              initialValue: selectedGender,
+                              decoration: InputDecoration(
+                                hintText: "Select your gender",
+                                prefixIcon: const Icon(
+                                  Icons.person_outline,
+                                ),
+                                filled: true,
+                                fillColor: Colors.white,
+                                contentPadding: const EdgeInsets.symmetric(
+                                  horizontal: 16,
+                                  vertical: 17,
+                                ),
+                                border: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(15),
+                                  borderSide: const BorderSide(
+                                    color: Color(0xff163D2B),
+                                  ),
+                                ),
+                                enabledBorder: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(15),
+                                  borderSide: const BorderSide(
+                                    color: Color(0xff163D2B),
+                                  ),
+                                ),
+                                focusedBorder: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(15),
+                                  borderSide: const BorderSide(
+                                    color: Color(0xff163D2B),
+                                    width: 1.5,
+                                  ),
+                                ),
+                              ),
+                              items: const [
+                                DropdownMenuItem(
+                                  value: "Male",
+                                  child: Text("Male"),
+                                ),
+                                DropdownMenuItem(
+                                  value: "Female",
+                                  child: Text("Female"),
+                                ),
+                                DropdownMenuItem(
+                                  value: "Other",
+                                  child: Text("Other"),
+                                ),
+                                DropdownMenuItem(
+                                  value: "Prefer not to say",
+                                  child: Text("Prefer not to say"),
+                                ),
+                              ],
+                              onChanged: (value) {
+                                setState(() {
+                                  selectedGender = value;
+                                });
+                              },
+                              validator: (value) {
+                                if (value == null || value.isEmpty) {
+                                  return "Please select your gender";
+                                }
+
+                                return null;
+                              },
+                            ),
+
+                            const SizedBox(height: 15),
+
+                            // Location
+                            const Align(
+                              alignment: .centerLeft,
+                              child: Text("Location"),
+                            ),
+
+                            const SizedBox(height: 15),
+
+                            TextFieldWidget(
+                              hintText: "Enter your location",
+                              keyboardType: TextInputType.streetAddress,
+                              prefixIcon: Icons.location_on_outlined,
+                              obscureText: false,
+                              validator: (value) {
+                                if (value == null || value.trim().isEmpty) {
+                                  return "Please enter your location";
+                                }
+
+                                return null;
+                              },
+                              suffixIcon: null,
+                            ),
+
+                            const SizedBox(height: 15),
+
+                            // Password
+                            const Align(
                               alignment: .centerLeft,
                               child: Text("Password"),
                             ),
 
-                            SizedBox(height: 15),
+                            const SizedBox(height: 15),
 
                             TextFieldWidget(
                               hintText: "Enter your password",
@@ -188,7 +292,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
                               prefixIcon: Icons.lock_outline,
                               obscureText: !isPasswordVisible,
                               controller: passwordController,
-
                               validator: (value) {
                                 if (value == null || value.isEmpty) {
                                   return "Please enter your password";
@@ -216,14 +319,12 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
                                 return null;
                               },
-
                               suffixIcon: IconButton(
                                 onPressed: () {
                                   setState(() {
                                     isPasswordVisible = !isPasswordVisible;
                                   });
                                 },
-
                                 icon: Icon(
                                   isPasswordVisible
                                       ? Icons.visibility
@@ -232,21 +333,21 @@ class _RegisterScreenState extends State<RegisterScreen> {
                               ),
                             ),
 
-                            SizedBox(height: 15),
+                            const SizedBox(height: 15),
 
-                            Align(
+                            // Confirm Password
+                            const Align(
                               alignment: .centerLeft,
                               child: Text("Confirm Password"),
                             ),
 
-                            SizedBox(height: 15),
+                            const SizedBox(height: 15),
 
                             TextFieldWidget(
                               hintText: "Confirm your password",
                               keyboardType: TextInputType.text,
                               prefixIcon: Icons.lock_outline,
                               obscureText: !isPasswordVisible,
-
                               validator: (value) {
                                 if (value == null || value.isEmpty) {
                                   return "Please confirm your password";
@@ -258,14 +359,12 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
                                 return null;
                               },
-
                               suffixIcon: IconButton(
                                 onPressed: () {
                                   setState(() {
                                     isPasswordVisible = !isPasswordVisible;
                                   });
                                 },
-
                                 icon: Icon(
                                   isPasswordVisible
                                       ? Icons.visibility
@@ -274,8 +373,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                               ),
                             ),
 
-                            SizedBox(height: 15),
+                            const SizedBox(height: 15),
 
+                            // Register Button
                             SizedBox(
                               width: double.infinity,
                               child: ButtonWidget(
@@ -288,16 +388,17 @@ class _RegisterScreenState extends State<RegisterScreen> {
                               ),
                             ),
 
-                            SizedBox(height: 15),
+                            const SizedBox(height: 15),
 
+                            // Login Navigation
                             Row(
                               mainAxisAlignment: .center,
                               children: [
-                                Text("Already have an account?"),
+                                const Text("Already have an account?"),
 
                                 TextButton(
                                   onPressed: _navigateToLogin,
-                                  child: Text("Login here"),
+                                  child: const Text("Login here"),
                                 ),
                               ],
                             ),
